@@ -9,6 +9,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ArticleScreen extends StatelessWidget {
+  ArticleScreen({super.key});
+
   final _controller = Get.find<ArticleController>();
 
   @override
@@ -20,49 +22,45 @@ class ArticleScreen extends StatelessWidget {
           firstChild: AppScrollToTopButton(
             controller: _controller.scrollController,
           ),
-          secondChild: SizedBox(
-            width: 45.w,
-            height: 45.w,
-          ),
-          crossFadeState: _controller.displayScrollToTop.value
-              ? CrossFadeState.showFirst
-              : CrossFadeState.showSecond,
+          secondChild: SizedBox(width: 45.w, height: 45.w),
+          crossFadeState:
+              _controller.displayScrollToTop.value
+                  ? CrossFadeState.showFirst
+                  : CrossFadeState.showSecond,
         );
       }),
-      body: Obx(
-        () {
-          if (_controller.isLoading.value && _controller.listArticle.isEmpty) {
-            return ListView.builder(
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) => ArticleItemLoadingWidget(),
-              itemCount: 3,
-            );
-          }
-
-          if (!_controller.isLoading.value && _controller.listArticle.isEmpty) {
-            return AppEmptyDataWidget(
-              text: "no data",
-              onRefresh: _controller.fetchData,
-            );
-          }
-
-          return RefreshIndicator(
-            color: AppColor.primary,
-            onRefresh: _controller.fetchData,
-            child: ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
-              controller: _controller.scrollController,
-              itemCount: _controller.listArticle.length,
-              itemBuilder: (context, index) {
-                return ArticleItemWidget(
-                  data: _controller.listArticle[index],
-                  index: index,
-                );
-              },
-            ),
+      body: Obx(() {
+        if (_controller.isLoading.value && _controller.listArticle.isEmpty) {
+          return ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) => ArticleItemLoadingWidget(),
+            itemCount: 3,
           );
-        },
-      ),
+        }
+
+        if (!_controller.isLoading.value && _controller.listArticle.isEmpty) {
+          return AppEmptyDataWidget(
+            text: "no data",
+            onRefresh: _controller.fetchData,
+          );
+        }
+
+        return RefreshIndicator(
+          color: AppColor.primary,
+          onRefresh: _controller.fetchData,
+          child: ListView.builder(
+            physics: const AlwaysScrollableScrollPhysics(),
+            controller: _controller.scrollController,
+            itemCount: _controller.listArticle.length,
+            itemBuilder: (context, index) {
+              return ArticleItemWidget(
+                data: _controller.listArticle[index],
+                index: index,
+              );
+            },
+          ),
+        );
+      }),
     );
   }
 }

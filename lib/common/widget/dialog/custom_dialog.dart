@@ -6,6 +6,7 @@ import 'package:clean_pattern/common/core_ui/app_style.dart';
 
 class CustomDialog extends StatelessWidget {
   const CustomDialog({
+    super.key,
     required this.title,
     this.closeTitle,
     this.actionTitle,
@@ -43,10 +44,7 @@ class CustomDialog extends StatelessWidget {
                   color: AppColor.primary,
                   width: double.infinity,
                   child: Center(
-                    child: Text(
-                      title,
-                      style: AppTextStyle.w500(16.sp).white,
-                    ),
+                    child: Text(title, style: AppTextStyle.w500(16.sp).white),
                   ),
                 ),
                 child ?? const SizedBox(),

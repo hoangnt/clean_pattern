@@ -4,11 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppEmptyDataWidget extends StatelessWidget {
-  const AppEmptyDataWidget({
-    this.text,
-    this.onRefresh,
-    this.height,
-  });
+  const AppEmptyDataWidget({super.key, this.text, this.onRefresh, this.height});
 
   final String? text;
   final double? height;
@@ -28,15 +24,12 @@ class AppEmptyDataWidget extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox(height: 0.2.sh),
-                Assets.icon.empty.image(
-                  width: 150.h,
-                  color: AppColor.disable,
-                ),
+                Assets.icon.empty.image(width: 150.h, color: AppColor.disable),
                 Text(
                   text ?? "No data.",
-                  style: AppTextStyle.w500(22.sp).copyWith(
-                    color: AppColor.disable,
-                  ),
+                  style: AppTextStyle.w500(
+                    22.sp,
+                  ).copyWith(color: AppColor.disable),
                 ),
               ],
             ),

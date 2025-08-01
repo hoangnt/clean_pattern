@@ -8,5 +8,5 @@ void main() async {
   // config
   Flavor.env = Environment.dev;
 
-  runApp(const MyApp(null));
+  runApp(const MyApp(accessToken: null));
 }

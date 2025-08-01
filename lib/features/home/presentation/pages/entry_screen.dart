@@ -9,6 +9,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class EntryScreen extends StatelessWidget {
+  EntryScreen({super.key});
+
   final _controller = Get.find<EntryController>();
   final _customerController = Get.find<CustomerController>();
 
@@ -33,70 +35,69 @@ class EntryScreen extends StatelessWidget {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                "We eat".tr,
-                style: TextStyle(letterSpacing: 2.sp),
+              Text("We eat".tr, style: TextStyle(letterSpacing: 2.sp)),
+              SizedBox(width: 5.w),
+              GetBuilder<EntryController>(
+                builder: (_) {
+                  return Assets.icon.ramenOutlined.image(
+                    height: 20.sp,
+                    color: Get.theme.iconTheme.color,
+                  );
+                },
               ),
               SizedBox(width: 5.w),
-              GetBuilder<EntryController>(builder: (_) {
-                return Assets.icon.ramenOutlined.image(
-                  height: 20.sp,
-                  color: Get.theme.iconTheme.color,
-                );
-              }),
-              SizedBox(width: 5.w),
-              Text(
-                "together".tr,
-                style: TextStyle(letterSpacing: 2.sp),
-              ),
+              Text("together".tr, style: TextStyle(letterSpacing: 2.sp)),
             ],
           ),
         ),
-        body: GetBuilder<EntryController>(builder: (_) {
-          return PageView.builder(
-            itemCount: _controller.listScreen.length,
-            controller: _controller.pageController,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) => _controller.listScreen[index],
-          );
-        }),
+        body: GetBuilder<EntryController>(
+          builder: (_) {
+            return PageView.builder(
+              itemCount: _controller.listScreen.length,
+              controller: _controller.pageController,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) => _controller.listScreen[index],
+            );
+          },
+        ),
         bottomNavigationBar: GetBuilder<EntryController>(
-          builder: (_) => BottomAppBar(
-            elevation: 0,
-            height: 68.h,
-            shape: const CircularNotchedRectangle(),
-            padding: EdgeInsets.zero,
-            notchMargin: 10.sp,
-            child: Row(
-              children: [
-                _bottomBarItem(
-                  index: HomeTabIndex.store,
-                  image: Assets.icon.store.path,
-                  text: "Store".tr,
+          builder:
+              (_) => BottomAppBar(
+                elevation: 0,
+                height: 68.h,
+                shape: const CircularNotchedRectangle(),
+                padding: EdgeInsets.zero,
+                notchMargin: 10.sp,
+                child: Row(
+                  children: [
+                    _bottomBarItem(
+                      index: HomeTabIndex.store,
+                      image: Assets.icon.store.path,
+                      text: "Store".tr,
+                    ),
+                    _bottomBarItem(
+                      index: HomeTabIndex.article,
+                      image: Assets.icon.foodArticle.path,
+                      text: "Article".tr,
+                    ),
+                    SizedBox(width: 10.w),
+                    _bottomBarItem(
+                      index: HomeTabIndex.flavor,
+                      image: switch (_customerController.userInfo?.gender) {
+                        Gender.male => Assets.icon.man.path,
+                        Gender.female => Assets.icon.woman.path,
+                        _ => Assets.icon.user.path,
+                      },
+                      text: "Me".tr,
+                    ),
+                    _bottomBarItem(
+                      index: HomeTabIndex.setting,
+                      image: Assets.icon.settings.path,
+                      text: "Settings".tr,
+                    ),
+                  ],
                 ),
-                _bottomBarItem(
-                  index: HomeTabIndex.article,
-                  image: Assets.icon.foodArticle.path,
-                  text: "Article".tr,
-                ),
-                SizedBox(width: 10.w),
-                _bottomBarItem(
-                  index: HomeTabIndex.flavor,
-                  image: switch (_customerController.userInfo?.gender) {
-                    Gender.male => Assets.icon.man.path,
-                    Gender.female => Assets.icon.woman.path,
-                    _ => Assets.icon.user.path,
-                  },
-                  text: "Me".tr,
-                ),
-                _bottomBarItem(
-                  index: HomeTabIndex.setting,
-                  image: Assets.icon.settings.path,
-                  text: "Settings".tr,
-                ),
-              ],
-            ),
-          ),
+              ),
         ),
       ),
     );
@@ -117,9 +118,10 @@ class EntryScreen extends StatelessWidget {
             Image.asset(
               image,
               height: _controller.selectedIndex == index ? 23.sp : 20.sp,
-              color: _controller.selectedIndex == index
-                  ? AppColor.primaryBold
-                  : AppColor.disable,
+              color:
+                  _controller.selectedIndex == index
+                      ? AppColor.primaryBold
+                      : AppColor.disable,
             ),
             AnimatedCrossFade(
               duration: const Duration(milliseconds: 200),
@@ -128,9 +130,10 @@ class EntryScreen extends StatelessWidget {
                 style: AppTextStyle.normal(14.sp).primaryColor,
               ),
               secondChild: const SizedBox(),
-              crossFadeState: (_controller.selectedIndex == index)
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
+              crossFadeState:
+                  (_controller.selectedIndex == index)
+                      ? CrossFadeState.showFirst
+                      : CrossFadeState.showSecond,
             ),
           ],
         ),

@@ -11,10 +11,7 @@ class ArticleRemoteDatasource {
 
   // TODO: Sample datasource
   Future<BaseResponse> sampleDatasource() async {
-    final res = await ApiController().get(
-      endpoint: "/endpoint",
-      params: {},
-    );
+    final res = await ApiController().get(endpoint: "/endpoint", params: {});
     return BaseResponse(
       statusCode: res.statusCode,
       data: res.data,
@@ -58,7 +55,7 @@ class ArticleRemoteDatasource {
           "author": "cocuden",
           "publishedAt": "13/08/1995",
           "image":
-              "https://images.foody.vn/res/g118/1172338/prof/s640x400/foody-upload-api-foody-mobile-an-345488e9-230529180034.jpeg",
+              "https://yukichiramen.vn/wp-content/uploads/2024/06/17-scaled.jpg",
           "isLiked": true,
         },
         {
@@ -97,7 +94,7 @@ class ArticleRemoteDatasource {
           "author": "cocuden",
           "publishedAt": "13/08/1995",
           "image":
-              "https://images.foody.vn/res/g118/1172338/prof/s640x400/foody-upload-api-foody-mobile-an-345488e9-230529180034.jpeg",
+              "https://yukichiramen.vn/wp-content/uploads/2024/06/17-scaled.jpg",
         },
         {
           "title": "Koketsu's Ramen, the new unicorn store ?",
@@ -156,7 +153,7 @@ class ArticleRemoteDatasource {
         ],
         "video":
             "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
-      }
+      },
     };
 
     final res = BaseResponse(

@@ -7,7 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ItemTopStoreWidget extends StatelessWidget {
-  const ItemTopStoreWidget({required this.item, required this.index});
+  const ItemTopStoreWidget({
+    super.key,
+    required this.item,
+    required this.index,
+  });
 
   final StoreModel item;
   final int index;
@@ -15,13 +19,11 @@ class ItemTopStoreWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.toNamed(
-        Routes.storeStory,
-        arguments: {
-          "data": item,
-          "index": index,
-        },
-      ),
+      onTap:
+          () => Get.toNamed(
+            Routes.storeStory,
+            arguments: {"data": item, "index": index},
+          ),
       child: Container(
         alignment: Alignment.topCenter,
         padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 3.h),

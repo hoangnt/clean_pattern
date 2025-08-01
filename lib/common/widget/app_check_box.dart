@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppCheckBox extends StatelessWidget {
   const AppCheckBox({
+    super.key,
     this.text,
     required this.value,
     required this.onChanged,
@@ -37,10 +38,7 @@ class AppCheckBox extends StatelessWidget {
           ),
           if (text != null && text!.isNotEmpty) SizedBox(width: 3.w),
           if (text != null && text!.isNotEmpty)
-            Text(
-              text!,
-              style: AppTextStyle.normal(16.sp),
-            ),
+            Text(text!, style: AppTextStyle.normal(16.sp)),
         ],
       ),
     );

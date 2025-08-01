@@ -12,6 +12,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
+  ForgotPasswordScreen({super.key});
+
   final _controller = Get.find<ForgotPasswordController>();
   final _settingController = Get.find<SettingsController>();
 
@@ -20,10 +22,10 @@ class ForgotPasswordScreen extends StatelessWidget {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
-        if(didPop) {
+        if (didPop) {
           return;
         }
-        
+
         Get.offNamed(Routes.login);
       },
       child: GestureDetector(
@@ -58,8 +60,13 @@ class ForgotPasswordScreen extends StatelessWidget {
               SizedBox(height: 0.1.sh),
               Hero(
                 tag: "colorfulLogo",
-                flightShuttleBuilder: (flightContext, animation,
-                    flightDirection, fromHeroContext, toHeroContext) {
+                flightShuttleBuilder: (
+                  flightContext,
+                  animation,
+                  flightDirection,
+                  fromHeroContext,
+                  toHeroContext,
+                ) {
                   final scaleTween = Tween(begin: 1.0, end: 1.5);
                   final anim = scaleTween.animate(animation);
                   return ScaleTransition(

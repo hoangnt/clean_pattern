@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 class ResultDialog extends StatelessWidget {
   const ResultDialog({
+    super.key,
     required this.title,
     required this.content,
     this.closeTitle,
@@ -33,19 +34,13 @@ class ResultDialog extends StatelessWidget {
                 color: AppColor.primary,
                 width: double.infinity,
                 child: Center(
-                  child: Text(
-                    title,
-                    style: AppTextStyle.w500(16.sp).white,
-                  ),
+                  child: Text(title, style: AppTextStyle.w500(16.sp).white),
                 ),
               ),
               SizedBox(height: 5.h),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: Text(
-                  content,
-                  style: AppTextStyle.normal(14.sp),
-                ),
+                child: Text(content, style: AppTextStyle.normal(14.sp)),
               ),
               SizedBox(height: 5.h),
               AppElevatedButton(

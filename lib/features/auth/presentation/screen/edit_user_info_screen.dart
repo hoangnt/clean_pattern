@@ -12,14 +12,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class EditUserInfoScreen extends StatelessWidget {
+  EditUserInfoScreen({super.key});
+
   final _controller = Get.find<EditUserInfoController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Edit user info".tr),
-      ),
+      appBar: AppBar(title: Text("Edit user info".tr)),
       body: Column(
         children: [
           SizedBox(height: 30.h),
@@ -31,50 +31,50 @@ class EditUserInfoScreen extends StatelessWidget {
                 children: [
                   _controller.userInfo!.avatarUrl != null
                       ? CachedNetworkImage(
-                          imageUrl: _controller.userInfo!.avatarUrl!,
-                          errorWidget: (context, _, __) => const Center(
-                            child: Icon(Icons.error),
-                          ),
-                          progressIndicatorBuilder: (_, __, progress) =>
-                              Container(
-                            width: 120.w,
-                            height: 120.w,
-                            clipBehavior: Clip.hardEdge,
-                            decoration: BoxDecoration(
-                              color: Get.theme.scaffoldBackgroundColor,
-                              shape: BoxShape.circle,
+                        imageUrl: _controller.userInfo!.avatarUrl!,
+                        errorWidget:
+                            (context, _, __) =>
+                                const Center(child: Icon(Icons.error)),
+                        progressIndicatorBuilder:
+                            (_, __, progress) => Container(
+                              width: 120.w,
+                              height: 120.w,
+                              clipBehavior: Clip.hardEdge,
+                              decoration: BoxDecoration(
+                                color: Get.theme.scaffoldBackgroundColor,
+                                shape: BoxShape.circle,
+                              ),
+                              child: AppProgressIndicator(
+                                progress: progress.progress,
+                              ),
                             ),
-                            child: AppProgressIndicator(progress.progress),
-                          ),
-                          imageBuilder: (context, imageProvider) => Container(
-                            width: 120.w,
-                            height: 120.w,
-                            clipBehavior: Clip.hardEdge,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
+                        imageBuilder:
+                            (context, imageProvider) => Container(
+                              width: 120.w,
+                              height: 120.w,
+                              clipBehavior: Clip.hardEdge,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                              ),
+                              child: Image(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                            child: Image(
-                              image: imageProvider,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        )
+                      )
                       : Container(
-                          width: 120.w,
-                          height: 120.w,
-                          clipBehavior: Clip.hardEdge,
-                          decoration: const BoxDecoration(
-                            color: AppColor.disable,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(Icons.person_3_outlined, size: 35.w),
+                        width: 120.w,
+                        height: 120.w,
+                        clipBehavior: Clip.hardEdge,
+                        decoration: const BoxDecoration(
+                          color: AppColor.disable,
+                          shape: BoxShape.circle,
                         ),
+                        child: Icon(Icons.person_3_outlined, size: 35.w),
+                      ),
                   InkWell(
                     onTap: _controller.changeAvatar,
-                    child: Icon(
-                      Icons.camera_alt_outlined,
-                      size: 34.sp,
-                    ),
+                    child: Icon(Icons.camera_alt_outlined, size: 34.sp),
                   ),
                 ],
               ),

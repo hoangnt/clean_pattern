@@ -10,7 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ArticleItemWidget extends StatelessWidget {
-  const ArticleItemWidget({required this.data, required this.index});
+  const ArticleItemWidget({super.key, required this.data, required this.index});
 
   final ArticleModel data;
   final int index;
@@ -28,8 +28,9 @@ class ArticleItemWidget extends StatelessWidget {
         },
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-          margin:
-              const EdgeInsets.symmetric(horizontal: 16).copyWith(top: 12.h),
+          margin: const EdgeInsets.symmetric(
+            horizontal: 16,
+          ).copyWith(top: 12.h),
           decoration: BoxDecoration(
             color: Get.theme.appBarTheme.backgroundColor,
             border: Border.all(color: AppColor.border1),
@@ -76,41 +77,41 @@ class ArticleItemWidget extends StatelessWidget {
               CachedNetworkImage(
                 imageUrl: data.image!,
                 errorWidget: (context, _, __) => const Icon(Icons.error),
-                imageBuilder: (context, imageProvider) => Container(
-                  height: 140.h,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10.sp),
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
+                imageBuilder:
+                    (context, imageProvider) => Container(
+                      height: 140.h,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10.sp),
+                        image: DecorationImage(
+                          image: imageProvider,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    "Is this useful ?",
-                    style: AppTextStyle.normal(18.sp),
-                  ),
+                  Text("Is this useful ?", style: AppTextStyle.normal(18.sp)),
                   const Spacer(),
                   IconButton(
                     onPressed: () => controller.likeArticle(index),
                     icon: Assets.icon.like.image(
                       width: 27.w,
-                      color: data.isLiked == true
-                          ? AppColor.iconColorBlue
-                          : Get.theme.iconTheme.color,
+                      color:
+                          data.isLiked == true
+                              ? AppColor.iconColorBlue
+                              : Get.theme.iconTheme.color,
                     ),
                   ),
                   IconButton(
                     onPressed: () => controller.dislikeArticle(index),
                     icon: Assets.icon.dislike.image(
                       width: 23.w,
-                      color: data.isLiked == false
-                          ? AppColor.iconColorRed
-                          : Get.theme.iconTheme.color,
+                      color:
+                          data.isLiked == false
+                              ? AppColor.iconColorRed
+                              : Get.theme.iconTheme.color,
                     ),
                   ),
                 ],

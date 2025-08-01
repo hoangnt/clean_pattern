@@ -20,5 +20,5 @@ void main() async {
   final accessToken = await LocalSecureStorageUtil.instance.getAccessToken();
   await dependenciesInjection();
 
-  runApp(MyApp(accessToken));
+  runApp(MyApp(accessToken: accessToken));
 }

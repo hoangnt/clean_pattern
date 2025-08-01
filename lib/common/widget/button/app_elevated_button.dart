@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppElevatedButton extends StatelessWidget {
   const AppElevatedButton({
+    super.key,
     this.onPressed,
     this.text,
     this.backgroundColor,
@@ -35,14 +36,15 @@ class AppElevatedButton extends StatelessWidget {
           side: const BorderSide(color: AppColor.buttonBorder),
         ),
       ),
-      child: child ??
+      child:
+          child ??
           (text != null
               ? Text(
-                  text!,
-                  style: AppTextStyle.normal(16.sp).copyWith(
-                    color: textColor ?? Colors.white,
-                  ),
-                )
+                text!,
+                style: AppTextStyle.normal(
+                  16.sp,
+                ).copyWith(color: textColor ?? Colors.white),
+              )
               : const SizedBox()),
     );
   }

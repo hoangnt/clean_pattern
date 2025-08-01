@@ -10,6 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class PostScreen extends StatelessWidget {
+  PostScreen({super.key});
+
   final _controller = Get.find<PostController>();
 
   @override
@@ -19,68 +21,78 @@ class PostScreen extends StatelessWidget {
         title: const Text("Share your Ramen"),
         actions: [
           IconButton(
-            icon: GetBuilder<PostController>(builder: (context) {
-              return Icon(
-                Icons.text_format_rounded,
-                color: _controller.textColor,
-                shadows: const [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 5,
-                    spreadRadius: 4,
-                  ),
-                ],
-              );
-            }),
+            icon: GetBuilder<PostController>(
+              builder: (context) {
+                return Icon(
+                  Icons.text_format_rounded,
+                  color: _controller.textColor,
+                  shadows: const [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 5,
+                      spreadRadius: 4,
+                    ),
+                  ],
+                );
+              },
+            ),
             onPressed: () {
-              Get.dialog(CustomDialog(
-                title: "Choose Text color",
-                onAction: Get.back,
-                disableActionButton: true,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15.w),
-                  child: ColorPicker(
-                    pickerColor: _controller.textColor,
-                    onColorChanged: _controller.changeTextColor,
+              Get.dialog(
+                CustomDialog(
+                  title: "Choose Text color",
+                  onAction: Get.back,
+                  disableActionButton: true,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15.w),
+                    child: ColorPicker(
+                      pickerColor: _controller.textColor,
+                      onColorChanged: _controller.changeTextColor,
+                    ),
                   ),
                 ),
-              ));
+              );
             },
           ),
           IconButton(
-            icon: GetBuilder<PostController>(builder: (context) {
-              return Icon(
-                Icons.draw_rounded,
-                color: _controller.drawColor,
-                shadows: const [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 5,
-                    spreadRadius: 4,
-                  ),
-                ],
-              );
-            }),
+            icon: GetBuilder<PostController>(
+              builder: (context) {
+                return Icon(
+                  Icons.draw_rounded,
+                  color: _controller.drawColor,
+                  shadows: const [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 5,
+                      spreadRadius: 4,
+                    ),
+                  ],
+                );
+              },
+            ),
             onPressed: () {
-              Get.dialog(CustomDialog(
-                title: "Choose Draw color",
-                onAction: Get.back,
-                disableActionButton: true,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15.w),
-                  child: Column(
-                    children: [
-                      ColorPicker(
-                        pickerColor: _controller.drawColor,
-                        onColorChanged: _controller.changeDrawColor,
-                      ),
-                      GetBuilder<PostController>(builder: (context) {
-                        return _strokeWidthWidget();
-                      })
-                    ],
+              Get.dialog(
+                CustomDialog(
+                  title: "Choose Draw color",
+                  onAction: Get.back,
+                  disableActionButton: true,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15.w),
+                    child: Column(
+                      children: [
+                        ColorPicker(
+                          pickerColor: _controller.drawColor,
+                          onColorChanged: _controller.changeDrawColor,
+                        ),
+                        GetBuilder<PostController>(
+                          builder: (context) {
+                            return _strokeWidthWidget();
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ));
+              );
             },
           ),
         ],
@@ -88,30 +100,34 @@ class PostScreen extends StatelessWidget {
       body: FlutterPainter.builder(
         controller: _controller.paintController,
         builder: (context, painter) {
-          return GetBuilder<PostController>(builder: (_) {
-            return Stack(
-              children: [
-                RepaintBoundary(
-                  key: _controller.captureKey,
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: _controller.backgroundColor,
-                      image: _controller.backgroundImagePath != null
-                          ? DecorationImage(
-                              image:
-                                  FileImage(_controller.backgroundImagePath!),
-                              fit: BoxFit.cover,
-                            )
-                          : null,
+          return GetBuilder<PostController>(
+            builder: (_) {
+              return Stack(
+                children: [
+                  RepaintBoundary(
+                    key: _controller.captureKey,
+                    child: Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: _controller.backgroundColor,
+                        image:
+                            _controller.backgroundImagePath != null
+                                ? DecorationImage(
+                                  image: FileImage(
+                                    _controller.backgroundImagePath!,
+                                  ),
+                                  fit: BoxFit.cover,
+                                )
+                                : null,
+                      ),
+                      child: painter,
                     ),
-                    child: painter,
                   ),
-                ),
-                actionPanel(),
-              ],
-            );
-          });
+                  actionPanel(),
+                ],
+              );
+            },
+          );
         },
       ),
     );
@@ -140,18 +156,20 @@ class PostScreen extends StatelessWidget {
               SizedBox(width: 10.w),
               AppElevatedButton(
                 onPressed: () {
-                  Get.dialog(CustomDialog(
-                    title: "Choose background color",
-                    onAction: Get.back,
-                    disableActionButton: true,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: ColorPicker(
-                        pickerColor: _controller.backgroundColor,
-                        onColorChanged: _controller.changeBackgroundColor,
+                  Get.dialog(
+                    CustomDialog(
+                      title: "Choose background color",
+                      onAction: Get.back,
+                      disableActionButton: true,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 15.w),
+                        child: ColorPicker(
+                          pickerColor: _controller.backgroundColor,
+                          onColorChanged: _controller.changeBackgroundColor,
+                        ),
                       ),
                     ),
-                  ));
+                  );
                 },
                 text: "background color picker",
                 child: const Icon(Icons.color_lens_outlined),
@@ -187,10 +205,7 @@ class PostScreen extends StatelessWidget {
                 child: const Icon(Icons.delete_forever_outlined),
               ),
               SizedBox(width: 10.w),
-              AppElevatedButton(
-                onPressed: _controller.doneEdit,
-                text: "Done",
-              ),
+              AppElevatedButton(onPressed: _controller.doneEdit, text: "Done"),
             ],
           ),
         ),

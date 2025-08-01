@@ -8,6 +8,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class StoreScreen extends StatelessWidget {
+  StoreScreen({super.key});
+
   final _controller = Get.find<StoreController>();
 
   @override
@@ -18,68 +20,66 @@ class StoreScreen extends StatelessWidget {
         onRefresh: _controller.fetchData,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Obx(
-            () {
-              if (_controller.isLoading.value &&
-                  _controller.listStore.isEmpty &&
-                  _controller.listTopStore.isEmpty) {
-                return const SizedBox();
-              }
+          child: Obx(() {
+            if (_controller.isLoading.value &&
+                _controller.listStore.isEmpty &&
+                _controller.listTopStore.isEmpty) {
+              return const SizedBox();
+            }
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 8.h),
-                  Padding(
-                    padding: EdgeInsets.only(left: 10.w),
-                    child: Text(
-                      "Top 10 on 10".tr,
-                      style: AppTextStyle.w500(18.sp),
-                    ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 8.h),
+                Padding(
+                  padding: EdgeInsets.only(left: 10.w),
+                  child: Text(
+                    "Top 10 on 10".tr,
+                    style: AppTextStyle.w500(18.sp),
                   ),
-                  SizedBox(height: 5.h),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 0.17.sh,
-                    child: ListView.builder(
+                ),
+                SizedBox(height: 5.h),
+                SizedBox(
+                  width: double.infinity,
+                  height: 0.17.sh,
+                  child: ListView.builder(
+                    padding: EdgeInsets.symmetric(horizontal: 10.w),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: _controller.listTopStore.length,
+                    itemBuilder: (context, index) {
+                      return ItemTopStoreWidget(
+                        item: _controller.listTopStore[index],
+                        index: index,
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(height: 7.h),
+                Padding(
+                  padding: EdgeInsets.only(left: 10.w),
+                  child: Text(
+                    "Would you like to go?".tr,
+                    style: AppTextStyle.w500(18.sp),
+                  ),
+                ),
+                SizedBox(height: 5.h),
+                (_controller.listStore.isNotEmpty)
+                    ? ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
                       padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: _controller.listTopStore.length,
+                      itemCount: _controller.listStore.length,
                       itemBuilder: (context, index) {
-                        return ItemTopStoreWidget(
-                          item: _controller.listTopStore[index],
-                          index: index,
+                        return ItemStoreWidget(
+                          item: _controller.listStore[index],
                         );
                       },
-                    ),
-                  ),
-                  SizedBox(height: 7.h),
-                  Padding(
-                    padding: EdgeInsets.only(left: 10.w),
-                    child: Text(
-                      "Would you like to go?".tr,
-                      style: AppTextStyle.w500(18.sp),
-                    ),
-                  ),
-                  SizedBox(height: 5.h),
-                  (_controller.listStore.isNotEmpty)
-                      ? ListView.builder(
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: true,
-                          padding: EdgeInsets.symmetric(horizontal: 10.w),
-                          itemCount: _controller.listStore.length,
-                          itemBuilder: (context, index) {
-                            return ItemStoreWidget(
-                              item: _controller.listStore[index],
-                            );
-                          },
-                        )
-                      : AppEmptyDataWidget(height: 500.h),
-                  const SizedBox(height: kBottomNavigationBarHeight),
-                ],
-              );
-            },
-          ),
+                    )
+                    : AppEmptyDataWidget(height: 500.h),
+                const SizedBox(height: kBottomNavigationBarHeight),
+              ],
+            );
+          }),
         ),
       ),
     );

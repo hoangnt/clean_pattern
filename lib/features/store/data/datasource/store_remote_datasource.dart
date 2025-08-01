@@ -89,7 +89,7 @@ class StoreRemoteDatasouce {
           "owner": "Emi Takahata",
           "bestSeller": "Tonkotsu ramen",
           "image":
-              "https://gaijinpot.scdn3.secure.raxcdn.com/app/uploads/sites/4/2014/06/ichiran_hd-1024x640.jpg",
+              "https://photos.smugmug.com/Osaka/Minami/i-CnMWhRK/0/aec9d771/L/Minami_PTE_IchiranDotonbori1-L.jpg",
         },
         {
           "name": "Yama-chan's Ramen",

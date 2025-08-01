@@ -7,12 +7,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class StoreMenuWidget extends StatelessWidget {
+  StoreMenuWidget({super.key});
+
   final List<DishModel> _listDish = [
-    DishModel(
-      name: "Ramen",
-      image: "https://picsum.photos/520/545",
-      price: 5,
-    ),
+    DishModel(name: "Ramen", image: "https://picsum.photos/520/545", price: 5),
     DishModel(
       name: "Tsukemen",
       image: "https://picsum.photos/555/544",
@@ -45,9 +43,7 @@ class StoreMenuWidget extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             color: Get.theme.scaffoldBackgroundColor,
-            border: Border.all(
-              color: AppColor.disable.withValues(alpha: 0.5),
-            ),
+            border: Border.all(color: AppColor.disable.withValues(alpha: 0.5)),
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(15.sp),
               topRight: Radius.circular(15.sp),
@@ -76,9 +72,10 @@ class StoreMenuWidget extends StatelessWidget {
                 Text(
                   "Restaurant's Menu",
                   style: TextStyle(
-                      letterSpacing: 2,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15.sp),
+                    letterSpacing: 2,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 15.sp,
+                  ),
                 ),
                 SizedBox(height: 5.h),
                 ListView.builder(
@@ -111,23 +108,25 @@ class StoreMenuWidget extends StatelessWidget {
           CachedNetworkImage(
             imageUrl: meal.image!,
             errorWidget: (context, _, __) => const Icon(Icons.error),
-            progressIndicatorBuilder: (_, __, progress) => Container(
-              width: 75.w,
-              height: 75.w,
-              color: AppColor.placeHolder,
-              child: AppProgressIndicator(progress.progress),
-            ),
-            imageBuilder: (context, imageProvider) => Container(
-              width: 75.w,
-              height: 75.w,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(3.sp),
-                image: DecorationImage(
-                  image: imageProvider,
-                  fit: BoxFit.cover,
+            progressIndicatorBuilder:
+                (_, __, progress) => Container(
+                  width: 75.w,
+                  height: 75.w,
+                  color: AppColor.placeHolder,
+                  child: AppProgressIndicator(progress: progress.progress),
                 ),
-              ),
-            ),
+            imageBuilder:
+                (context, imageProvider) => Container(
+                  width: 75.w,
+                  height: 75.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(3.sp),
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
           ),
           SizedBox(width: 10.w),
           Column(
@@ -136,16 +135,10 @@ class StoreMenuWidget extends StatelessWidget {
             children: [
               Text(
                 meal.name!,
-                style: TextStyle(
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w600),
               ),
               SizedBox(height: 3.h),
-              Text(
-                "${meal.price ?? "-"}\$",
-                style: TextStyle(fontSize: 17.sp),
-              ),
+              Text("${meal.price ?? "-"}\$", style: TextStyle(fontSize: 17.sp)),
             ],
           ),
         ],

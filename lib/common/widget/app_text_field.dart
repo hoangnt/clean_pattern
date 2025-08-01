@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 class AppTextField extends StatelessWidget {
   const AppTextField({
+    super.key,
     this.hintText,
     this.errorText,
     this.controller,
@@ -57,16 +58,12 @@ class AppTextField extends StatelessWidget {
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         hintText: hintText,
-        hintStyle: const TextStyle(
-          color: AppColor.textPlaceholder,
-        ),
+        hintStyle: const TextStyle(color: AppColor.textPlaceholder),
         errorText: errorText,
-        errorStyle: AppTextStyle.normal(14.sp).copyWith(
-          color: AppColor.textWarning,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20.sp),
-        ),
+        errorStyle: AppTextStyle.normal(
+          14.sp,
+        ).copyWith(color: AppColor.textWarning),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20.sp)),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
             width: 1.sp,
@@ -75,10 +72,7 @@ class AppTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(20.sp),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 2.sp,
-            color: AppColor.primary,
-          ),
+          borderSide: BorderSide(width: 2.sp, color: AppColor.primary),
           borderRadius: BorderRadius.circular(20.sp),
         ),
         errorBorder: OutlineInputBorder(

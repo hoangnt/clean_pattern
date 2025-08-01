@@ -8,16 +8,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ArticleDetailScreen extends StatelessWidget {
-  final _controller =
-      Get.find<ArticleDetailController>(tag: Get.parameters["tag"]);
+  ArticleDetailScreen({super.key});
+
+  final _controller = Get.find<ArticleDetailController>(
+    tag: Get.parameters["tag"],
+  );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Get.theme.appBarTheme.backgroundColor,
-      appBar: AppBar(
-        title: Text("Detail of article".tr),
-      ),
+      appBar: AppBar(title: Text("Detail of article".tr)),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 14.w),
         child: SingleChildScrollView(
@@ -56,8 +57,9 @@ class ArticleDetailScreen extends StatelessWidget {
                         Expanded(
                           child: SelectableText(
                             _controller.detail!.subTitle!,
-                            style: AppTextStyle.normal(14.sp)
-                                .copyWith(letterSpacing: 1),
+                            style: AppTextStyle.normal(
+                              14.sp,
+                            ).copyWith(letterSpacing: 1),
                           ),
                         ),
                       ],
@@ -67,16 +69,17 @@ class ArticleDetailScreen extends StatelessWidget {
                   CachedNetworkImage(
                     imageUrl: _controller.detail!.images.first,
                     errorWidget: (context, _, __) => const Icon(Icons.error),
-                    imageBuilder: (context, imageProvider) => Container(
-                      height: 0.5.sh,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        image: DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.cover,
+                    imageBuilder:
+                        (context, imageProvider) => Container(
+                          height: 0.5.sh,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            image: DecorationImage(
+                              image: imageProvider,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
                   ),
                   SizedBox(height: 10.h),
                   SelectableText(

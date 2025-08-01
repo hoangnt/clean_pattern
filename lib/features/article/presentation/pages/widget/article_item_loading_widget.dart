@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ArticleItemLoadingWidget extends StatelessWidget {
+  const ArticleItemLoadingWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -25,11 +27,7 @@ class ArticleItemLoadingWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AnimatedLine(
-            beginWidth: 220.w,
-            endWidth: 270.w,
-            height: 17.h,
-          ),
+          AnimatedLine(beginWidth: 220.w, endWidth: 270.w, height: 17.h),
           SizedBox(height: 5.h),
           AnimatedLine(
             millisecondsDelay: 150,
@@ -75,6 +73,7 @@ class ArticleItemLoadingWidget extends StatelessWidget {
 
 class AnimatedLine extends StatefulWidget {
   const AnimatedLine({
+    super.key,
     required this.beginWidth,
     required this.endWidth,
     this.height = 10,
@@ -99,14 +98,17 @@ class AnimatedLineState extends State<AnimatedLine>
   void initState() {
     super.initState();
     controller = AnimationController(
-        duration: const Duration(milliseconds: 500), vsync: this);
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
 
-    Tween<double> tween =
-        Tween<double>(begin: widget.beginWidth, end: widget.endWidth);
-    animation = tween.animate(controller)
-      ..addListener(() {
-        setState(() {});
-      });
+    Tween<double> tween = Tween<double>(
+      begin: widget.beginWidth,
+      end: widget.endWidth,
+    );
+    animation = tween.animate(controller)..addListener(() {
+      setState(() {});
+    });
 
     Future.delayed(
       Duration(milliseconds: widget.millisecondsDelay),

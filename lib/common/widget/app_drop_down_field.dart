@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 class AppDropDownField<T> extends StatelessWidget {
   const AppDropDownField({
+    super.key,
     required this.listOption,
     required this.onChanged,
     this.prefixIcon,
@@ -25,12 +26,13 @@ class AppDropDownField<T> extends StatelessWidget {
     return DropdownButtonFormField<T>(
       value: value,
       borderRadius: BorderRadius.circular(10.sp),
-      items: listOption.map<DropdownMenuItem<T>>((val) {
-        return DropdownMenuItem<T>(
-          value: val.value,
-          child: Text(val.label),
-        );
-      }).toList(),
+      items:
+          listOption.map<DropdownMenuItem<T>>((val) {
+            return DropdownMenuItem<T>(
+              value: val.value,
+              child: Text(val.label),
+            );
+          }).toList(),
       onChanged: onChanged,
       icon: suffixIcon,
       decoration: InputDecoration(
@@ -40,15 +42,11 @@ class AppDropDownField<T> extends StatelessWidget {
         prefixIcon: prefixIcon,
         prefixIconColor: Get.theme.iconTheme.color,
         hintText: hintText,
-        hintStyle: const TextStyle(
-          color: AppColor.textPlaceholder,
-        ),
-        errorStyle: AppTextStyle.normal(14.sp).copyWith(
-          color: AppColor.textWarning,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20.sp),
-        ),
+        hintStyle: const TextStyle(color: AppColor.textPlaceholder),
+        errorStyle: AppTextStyle.normal(
+          14.sp,
+        ).copyWith(color: AppColor.textWarning),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20.sp)),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
             width: 1.sp,
@@ -57,10 +55,7 @@ class AppDropDownField<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(20.sp),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 2.sp,
-            color: AppColor.primary,
-          ),
+          borderSide: BorderSide(width: 2.sp, color: AppColor.primary),
           borderRadius: BorderRadius.circular(20.sp),
         ),
         errorBorder: OutlineInputBorder(

@@ -12,15 +12,15 @@ import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class StoreDetailScreen extends StatelessWidget {
+  StoreDetailScreen({super.key});
+
   final _controller = Get.find<StoreDetailController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Get.theme.appBarTheme.backgroundColor,
-      appBar: AppBar(
-        title: const Text("Do you like this?"),
-      ),
+      appBar: AppBar(title: const Text("Do you like this?")),
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -61,14 +61,18 @@ class StoreDetailScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _storeInfo(
-                                  "Address: ", _controller.data.address!),
+                                "Address: ",
+                                _controller.data.address!,
+                              ),
                               _storeInfo("Phone: ", _controller.data.phone!),
                               Row(
                                 children: [
-                                  _storeInfo("Rated: ",
-                                      _controller.data.rating!.toString()),
+                                  _storeInfo(
+                                    "Rated: ",
+                                    _controller.data.rating!.toString(),
+                                  ),
                                   SizedBox(width: 5.w),
-                                  Assets.icon.star.image(height: 16.h)
+                                  Assets.icon.star.image(height: 16.h),
                                 ],
                               ),
                             ],
@@ -81,7 +85,8 @@ class StoreDetailScreen extends StatelessWidget {
                 SizedBox(height: 10.h),
                 (_controller.data.allImage != null &&
                         _controller.data.allImage!.isNotEmpty)
-                    ? GetBuilder<StoreDetailController>(builder: (context) {
+                    ? GetBuilder<StoreDetailController>(
+                      builder: (context) {
                         return SizedBox(
                           height: 0.5.sh,
                           child: PageView.builder(
@@ -98,15 +103,16 @@ class StoreDetailScreen extends StatelessWidget {
                             },
                           ),
                         );
-                      })
+                      },
+                    )
                     : Container(
-                        height: 0.5.sh,
-                        padding: EdgeInsets.symmetric(horizontal: 10.w),
-                        child: _storeImage(
-                          _controller.data.image!,
-                          spotlight: true,
-                        ),
+                      height: 0.5.sh,
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      child: _storeImage(
+                        _controller.data.image!,
+                        spotlight: true,
                       ),
+                    ),
                 SizedBox(height: 20.h),
                 if (_controller.data.allImage != null &&
                     _controller.data.allImage!.isNotEmpty)
@@ -130,8 +136,9 @@ class StoreDetailScreen extends StatelessWidget {
                       children: [
                         Text(
                           "Rate this restaurant",
-                          style: AppTextStyle.w700(20.sp)
-                              .copyWith(letterSpacing: 2),
+                          style: AppTextStyle.w700(
+                            20.sp,
+                          ).copyWith(letterSpacing: 2),
                         ),
                         SizedBox(height: 15.h),
                         Row(
@@ -146,8 +153,9 @@ class StoreDetailScreen extends StatelessWidget {
                                   ),
                                   child: Slider.adaptive(
                                     activeColor: AppColor.primary,
-                                    inactiveColor:
-                                        AppColor.primary.withValues(alpha: 0.4),
+                                    inactiveColor: AppColor.primary.withValues(
+                                      alpha: 0.4,
+                                    ),
                                     min: 0,
                                     max: 5,
                                     divisions: 50,
@@ -161,10 +169,7 @@ class StoreDetailScreen extends StatelessWidget {
                           ],
                         ),
                         SizedBox(height: 5.h),
-                        AppElevatedButton(
-                          onPressed: () {},
-                          text: "Rate",
-                        ),
+                        AppElevatedButton(onPressed: () {}, text: "Rate"),
                       ],
                     ),
                   ),
@@ -201,27 +206,28 @@ class StoreDetailScreen extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         clipBehavior: Clip.hardEdge,
-        margin: spotlight != null && spotlight
-            ? EdgeInsets.zero
-            : EdgeInsets.symmetric(horizontal: 10.w, vertical: 25.h),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(7.sp),
-        ),
+        margin:
+            spotlight != null && spotlight
+                ? EdgeInsets.zero
+                : EdgeInsets.symmetric(horizontal: 10.w, vertical: 25.h),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(7.sp)),
         child: CachedNetworkImage(
           imageUrl: image,
           errorWidget: (context, _, __) => const Icon(Icons.error),
-          progressIndicatorBuilder: (_, __, progress) => Container(
-            color: AppColor.placeHolder,
-            child: AppProgressIndicator(progress.progress),
-          ),
-          imageBuilder: (context, imageProvider) => Container(
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: imageProvider,
-                fit: BoxFit.cover,
+          progressIndicatorBuilder:
+              (_, __, progress) => Container(
+                color: AppColor.placeHolder,
+                child: AppProgressIndicator(progress: progress.progress),
               ),
-            ),
-          ),
+          imageBuilder:
+              (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
         ),
       ),
     );
@@ -230,10 +236,7 @@ class StoreDetailScreen extends StatelessWidget {
   Widget _storeInfo(String text, String info) {
     return Wrap(
       children: [
-        Text(
-          text,
-          style: AppTextStyle.w600(15.sp),
-        ),
+        Text(text, style: AppTextStyle.w600(15.sp)),
         SelectableText(
           info,
           style: AppTextStyle.normal(15.sp).copyWith(letterSpacing: 1),

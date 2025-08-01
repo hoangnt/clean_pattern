@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppScrollToTopButton extends StatelessWidget {
-  const AppScrollToTopButton({required this.controller});
+  const AppScrollToTopButton({super.key, required this.controller});
 
   final ScrollController controller;
 
@@ -25,10 +25,7 @@ class AppScrollToTopButton extends StatelessWidget {
           shape: BoxShape.circle,
           color: AppColor.primary.withValues(alpha: 0.7),
         ),
-        child: const Icon(
-          Icons.arrow_upward,
-          color: Colors.white,
-        ),
+        child: const Icon(Icons.arrow_upward, color: Colors.white),
       ),
     );
   }

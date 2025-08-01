@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ItemStoreWidget extends StatelessWidget {
-  const ItemStoreWidget({required this.item});
+  const ItemStoreWidget({super.key, required this.item});
 
   final StoreModel item;
 
@@ -37,31 +37,33 @@ class ItemStoreWidget extends StatelessWidget {
             CachedNetworkImage(
               imageUrl: item.image!,
               errorWidget: (context, _, __) => const Icon(Icons.error),
-              progressIndicatorBuilder: (_, __, progress) => Container(
-                width: 200.w,
-                height: 170.h,
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(10),
-                    bottomLeft: Radius.circular(10),
+              progressIndicatorBuilder:
+                  (_, __, progress) => Container(
+                    width: 200.w,
+                    height: 170.h,
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        bottomLeft: Radius.circular(10),
+                      ),
+                    ),
+                    child: AppProgressIndicator(progress: progress.progress),
                   ),
-                ),
-                child: AppProgressIndicator(progress.progress),
-              ),
-              imageBuilder: (context, imageProvider) => Container(
-                width: 200.w,
-                height: 170.h,
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(10),
-                    bottomLeft: Radius.circular(10),
+              imageBuilder:
+                  (context, imageProvider) => Container(
+                    width: 200.w,
+                    height: 170.h,
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        bottomLeft: Radius.circular(10),
+                      ),
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
-                  image: DecorationImage(
-                    image: imageProvider,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
             ),
             SizedBox(width: 8.w),
             Expanded(
@@ -71,9 +73,7 @@ class ItemStoreWidget extends StatelessWidget {
                   SizedBox(height: 6.h),
                   Text(
                     item.name!,
-                    style: AppTextStyle.w700(16.sp).copyWith(
-                      letterSpacing: 1,
-                    ),
+                    style: AppTextStyle.w700(16.sp).copyWith(letterSpacing: 1),
                   ),
                   Text(
                     "Owner: ${item.owner!}",
@@ -91,8 +91,9 @@ class ItemStoreWidget extends StatelessWidget {
                       Text(
                         item.bestSeller!,
                         style: AppTextStyle.w500(16.sp).copyWith(
-                          color:
-                              Get.theme.iconTheme.color!.withValues(alpha: 0.7),
+                          color: Get.theme.iconTheme.color!.withValues(
+                            alpha: 0.7,
+                          ),
                           shadows: [
                             BoxShadow(
                               offset: const Offset(3, 3),
@@ -112,8 +113,9 @@ class ItemStoreWidget extends StatelessWidget {
                         "is signature dish",
                         style: TextStyle(
                           fontStyle: FontStyle.italic,
-                          color:
-                              Get.theme.iconTheme.color!.withValues(alpha: 0.6),
+                          color: Get.theme.iconTheme.color!.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                       ),
                     ],

@@ -9,27 +9,26 @@ import 'package:get/get.dart';
 import 'package:clean_pattern/common/extensions/datetime_extension.dart';
 
 class CustomerServicesScreen extends StatelessWidget {
+  CustomerServicesScreen({super.key});
+
   final _controller = Get.find<CustomerServicesController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Chat to us".tr),
-      ),
+      appBar: AppBar(title: Text("Chat to us".tr)),
       body: Obx(() {
         if (_controller.chatData.isEmpty) {
-          return const AppEmptyDataWidget(
-            text: "no data",
-          );
+          return const AppEmptyDataWidget(text: "no data");
         }
 
         return Column(
           children: [
             Expanded(
               child: ListView.builder(
-                padding:
-                    EdgeInsets.symmetric(horizontal: 15.w).copyWith(top: 10.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 15.w,
+                ).copyWith(top: 10.h),
                 controller: _controller.scrollController,
                 itemCount: _controller.chatData.length,
                 itemBuilder: (context, index) {
@@ -45,9 +44,10 @@ class CustomerServicesScreen extends StatelessWidget {
                             vertical: 10.h,
                           ),
                           decoration: BoxDecoration(
-                            color: _controller.chatData[index].isOwner
-                                ? AppColor.primaryLight
-                                : Get.theme.bottomAppBarTheme.color,
+                            color:
+                                _controller.chatData[index].isOwner
+                                    ? AppColor.primaryLight
+                                    : Get.theme.bottomAppBarTheme.color,
                             borderRadius: BorderRadius.circular(15.sp),
                             border: Border.all(color: AppColor.disable),
                           ),
@@ -62,7 +62,9 @@ class CustomerServicesScreen extends StatelessWidget {
                                   alignment: Alignment.bottomRight,
                                   child: Text(
                                     _controller
-                                        .chatData[index].sentAt!.toHHmmString,
+                                        .chatData[index]
+                                        .sentAt!
+                                        .toHHmmString,
                                     style: AppTextStyle.w200(12.sp),
                                   ),
                                 ),
@@ -76,7 +78,7 @@ class CustomerServicesScreen extends StatelessWidget {
                 },
               ),
             ),
-            _sendMessageWidget()
+            _sendMessageWidget(),
           ],
         );
       }),

@@ -9,6 +9,8 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
 class StoreStoryScreen extends StatelessWidget {
+  StoreStoryScreen({super.key});
+
   final _controller = Get.find<StoreStoryController>();
 
   @override
@@ -29,7 +31,7 @@ class StoreStoryScreen extends StatelessWidget {
                     width: double.infinity,
                     height: double.infinity,
                     color: Colors.transparent,
-                    child: AppProgressIndicator(progress.progress),
+                    child: AppProgressIndicator(progress: progress.progress),
                   );
                 },
                 imageBuilder: (context, imageProvider) {
@@ -51,10 +53,7 @@ class StoreStoryScreen extends StatelessWidget {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _controller.goNextStory(),
-                  child: SizedBox(
-                    height: 1.sh,
-                    width: 0.2.sw,
-                  ),
+                  child: SizedBox(height: 1.sh, width: 0.2.sw),
                 ),
               ),
               Container(
@@ -72,9 +71,9 @@ class StoreStoryScreen extends StatelessWidget {
                         children: [
                           Text(
                             _controller.data.name!,
-                            style: AppTextStyle.w600(16.sp).white.copyWith(
-                                  letterSpacing: 2,
-                                ),
+                            style: AppTextStyle.w600(
+                              16.sp,
+                            ).white.copyWith(letterSpacing: 2),
                           ),
                           Text(
                             "Owner: ${_controller.data.owner!}",
@@ -99,7 +98,8 @@ class StoreStoryScreen extends StatelessWidget {
                   animation: true,
                   animateFromLastPercent: true,
                   animationDuration: 1000,
-                  percent: _controller.storyTiming.value /
+                  percent:
+                      _controller.storyTiming.value /
                       (_controller.defaultStoryTime),
                   progressColor: AppColor.primary,
                 ),

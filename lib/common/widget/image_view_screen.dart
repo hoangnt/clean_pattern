@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 class ImageViewScreen extends StatelessWidget {
   const ImageViewScreen({
+    super.key,
     required this.imageUrl,
     this.allImage,
     this.index,
@@ -18,15 +19,16 @@ class ImageViewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: allImage != null && allImage!.isNotEmpty
-          ? PageView.builder(
-              controller: PageController(initialPage: index ?? 0),
-              itemCount: allImage!.length,
-              itemBuilder: (context, index) {
-                return singleImage(allImage![index], index);
-              },
-            )
-          : singleImage(imageUrl, null),
+      body:
+          allImage != null && allImage!.isNotEmpty
+              ? PageView.builder(
+                controller: PageController(initialPage: index ?? 0),
+                itemCount: allImage!.length,
+                itemBuilder: (context, index) {
+                  return singleImage(allImage![index], index);
+                },
+              )
+              : singleImage(imageUrl, null),
     );
   }
 
@@ -38,23 +40,20 @@ class ImageViewScreen extends StatelessWidget {
       },
       child: CachedNetworkImage(
         imageUrl: image,
-        errorWidget: (context, _, __) => const Center(
-          child: Icon(Icons.error),
-        ),
-        progressIndicatorBuilder: (_, __, progress) => Container(
-          color: Colors.black,
-          child: AppProgressIndicator(progress.progress),
-        ),
-        imageBuilder: (context, imageProvider) => InteractiveViewer(
-          maxScale: 3,
-          child: Container(
-            alignment: Alignment.center,
-            child: Image(
-              image: imageProvider,
-              fit: BoxFit.fitWidth,
+        errorWidget: (context, _, __) => const Center(child: Icon(Icons.error)),
+        progressIndicatorBuilder:
+            (_, __, progress) => Container(
+              color: Colors.black,
+              child: AppProgressIndicator(progress: progress.progress),
             ),
-          ),
-        ),
+        imageBuilder:
+            (context, imageProvider) => InteractiveViewer(
+              maxScale: 3,
+              child: Container(
+                alignment: Alignment.center,
+                child: Image(image: imageProvider, fit: BoxFit.fitWidth),
+              ),
+            ),
       ),
     );
   }
