@@ -1,5 +1,6 @@
 # clean_pattern
 My Flutter project with Clean pattern design.
+Last update for Fluter version 3.32.0
 
 # Active generate tool
 dart pub global activate flutter_gen

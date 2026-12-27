@@ -97,7 +97,7 @@ class StoreRemoteDatasouce {
           "owner": "Emi Takahata",
           "bestSeller": "Tonkotsu ramen",
           "image":
-              "https://www.japantimes.co.jp/wp-content/uploads/2016/09/p10-young-ramen-a-20160917.jpg",
+              "https://s3-media0.fl.yelpcdn.com/bphoto/p9wnUrtvNjB70oENXAVLjw/348s.jpg",
         },
         {
           "name": "Oakland's Ramen",

@@ -14,6 +14,8 @@ class EntryScreen extends StatelessWidget {
   final _controller = Get.find<EntryController>();
   final _customerController = Get.find<CustomerController>();
 
+  final test = 10;
+
   @override
   Widget build(BuildContext context) {
     return PopScope(

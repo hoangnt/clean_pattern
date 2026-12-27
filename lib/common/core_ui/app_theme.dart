@@ -52,7 +52,7 @@ class AppTheme {
     ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     scaffoldBackgroundColor: AppColor.scaffoldBackgroundDark,
-    dialogTheme: const DialogTheme(
+    dialogTheme: const DialogThemeData(
       backgroundColor: AppColor.scaffoldBackgroundDark,
     ),
     sliderTheme: SliderThemeData(

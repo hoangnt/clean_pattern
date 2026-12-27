@@ -114,7 +114,7 @@ class SettingsScreen extends StatelessWidget {
                         : null,
               ),
 
-              ///
+              
               // ListTile(
               //   onTap: _controller.getLuckyNumberPlugin,
               //   tileColor: Get.theme.appBarTheme.backgroundColor,
@@ -136,7 +136,6 @@ class SettingsScreen extends StatelessWidget {
               //       : null,
               // ),
 
-              ///
               ListTile(
                 onTap: _controller.togglePlayBgm,
                 onLongPress: _controller.changeBgm,
